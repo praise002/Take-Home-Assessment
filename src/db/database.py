@@ -7,11 +7,6 @@ from src.core.custom_logging import get_logger
 
 log = get_logger(__name__)
 
-# Ensure DATABASE_URL is set before creating the engine
-if settings.DATABASE_URL is None:
-    raise ValueError(
-        "DATABASE_URL must be set in environment or assembled from POSTGRES_* variables"
-    )
 
 async_engine = create_async_engine(
     url=settings.DATABASE_URL, echo=settings.ENVIRONMENT == "local"

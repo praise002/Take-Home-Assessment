@@ -13,7 +13,11 @@ from src.leave_requests.models import LeaveRequest
 from src.leave_requests.repository import LeaveRequestRepository
 from src.leave_requests.schemas import (
     LeaveRequestCreate,
+    LeaveRequestCreatedResponse,
+    LeaveRequestDetailResponse,
+    LeaveRequestListResponse,
     LeaveRequestResponse,
+    LeaveRequestStatusUpdateResponse,
     StatusUpdate,
 )
 
@@ -26,7 +30,7 @@ class LeaveRequestService:
 
     async def create(
         self, data: LeaveRequestCreate, employee: User, session: AsyncSession
-    ) -> LeaveRequestResponse:
+    ) -> LeaveRequestCreatedResponse:
         request = LeaveRequest(
             employee_id=employee.id,
             start_date=data.start_date,
@@ -36,22 +40,26 @@ class LeaveRequestService:
         request = await self.repo.create(request, session)
         request_id = request.id
         await session.commit()
-        return await self._load_and_map(request_id, session)
+        return LeaveRequestCreatedResponse(
+            data=await self._load_and_map(request_id, session)
+        )
 
     async def list(
         self, current_user: User, session: AsyncSession
-    ) -> list[LeaveRequestResponse]:
+    ) -> LeaveRequestListResponse:
         if current_user.role == UserRole.manager:
             requests = await self.repo.list_all(session)
         else:
             requests = await self.repo.list_for_employee(current_user.id, session)
-        return [LeaveRequestResponse.from_model(request) for request in requests]
+        return LeaveRequestListResponse(
+            data=[LeaveRequestResponse.from_model(request) for request in requests]
+        )
 
     async def get(
         self, request_id: int, current_user: User, session: AsyncSession
-    ) -> LeaveRequestResponse:
+    ) -> LeaveRequestDetailResponse:
         request = await self._get_visible(request_id, current_user, session)
-        return LeaveRequestResponse.from_model(request)
+        return LeaveRequestDetailResponse(data=LeaveRequestResponse.from_model(request))
 
     async def update_status(
         self,
@@ -59,7 +67,7 @@ class LeaveRequestService:
         data: StatusUpdate,
         manager: User,
         session: AsyncSession,
-    ) -> LeaveRequestResponse:
+    ) -> LeaveRequestStatusUpdateResponse:
         request = await self.repo.get_by_id(request_id, session)
         if request is None:
             raise LeaveRequestNotFound()
@@ -82,7 +90,22 @@ class LeaveRequestService:
         request.message_source = message_source
         request.reviewed_by = manager.id
         await session.commit()
-        return await self._load_and_map(request_id, session)
+        return LeaveRequestStatusUpdateResponse(
+            data=await self._load_and_map(request_id, session)
+        )
+
+    # async def _get_visible(
+    #     self, request_id: int, current_user: User, session: AsyncSession
+    # ) -> LeaveRequest:
+    #     request = await self.repo.get_by_id(request_id, session)
+    #     if request is None:
+    #         raise LeaveRequestNotFound()
+    #     if (
+    #         current_user.role != UserRole.manager
+    #         and request.employee_id != current_user.id
+    #     ):
+    #         raise LeaveRequestNotFound()
+    #     return request
 
     async def _get_visible(
         self, request_id: int, current_user: User, session: AsyncSession
@@ -90,10 +113,9 @@ class LeaveRequestService:
         request = await self.repo.get_by_id(request_id, session)
         if request is None:
             raise LeaveRequestNotFound()
-        if (
-            current_user.role != UserRole.manager
-            and request.employee_id != current_user.id
-        ):
+        is_manager = current_user.role == UserRole.manager
+        is_owner = request.employee_id == current_user.id
+        if not (is_manager or is_owner):
             raise LeaveRequestNotFound()
         return request
 

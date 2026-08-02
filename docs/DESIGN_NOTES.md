@@ -1,8 +1,7 @@
 # Task 2 — Engineering Task: Design Notes
 
 Stack: FastAPI + PostgreSQL + Docker. No frontend — reviewer interacts via
-Swagger (`/docs`). AI call is a plain SDK call (not LangChain/LangGraph —
-no orchestration needed for a single-shot prompt).
+Swagger (`/docs`). AI call is a plain SDK call.
 
 ## Data Model
 
@@ -27,7 +26,6 @@ no orchestration needed for a single-shot prompt).
 ## Assumptions
 - Single manager for v1 (may be the owner or a delegated manager). Multi-manager/team structure is out of scope.
 - Managers do not submit their own leave requests through this system in v1 (no second-level approver exists). Stated explicitly rather than built around.
-- Auth: reused existing JWT login/logout/refresh template (already built, low marginal cost to include) with a `role` claim (`employee` | `manager`) used for access control.
 - **No open "create user" endpoint.** Instead, a seed script runs automatically (e.g. on Docker startup) and creates a small set of test users — 1 manager, a few employees — with known login details. These are handed to the reviewer so they can log in right away.
   - Why: an open endpoint would let anyone sign up as a "manager," which is not safe even in a demo. A real product would only let an admin create users, or use an invite system. A seed script gets the same result (reviewer can log in and test) without that risk, and it's barely more work since test data was needed anyway.
 
@@ -102,10 +100,3 @@ within the requested range exceeds a configurable threshold (or drops
 staffing below a minimum headcount), return a warning alongside the
 approval response — implemented as plain business-rule logic (a SQL
 count/query), not AI.
-
-## Open Items to Revisit When Coding
-- Confirm Docker Compose setup (FastAPI + Postgres services).
-- Decide on AI provider/SDK to call directly (no LangChain).
-- Write Pydantic schemas (request/response models) matching the JSON shapes above.
-- Write the seed script: creates 1 manager + 2-3 employees with known email/password, runs automatically on startup (e.g. via Docker entrypoint or a migration step). Print or document the login details so the reviewer can find them easily.
-- Decide whether `email` is required or optional on `User` — either is fine since it's not used for real sending in this project.

@@ -15,6 +15,7 @@ from src.auth.repository import UserRepository
 from src.auth.schemas import (
     LoginRequest,
     MessageResponse,
+    TokenPairData,
     TokenPairResponse,
 )
 from src.auth.security import (
@@ -55,7 +56,9 @@ class AuthService:
                 expiry_seconds=auth_settings.AUTH_REFRESH_TOKEN_EXP_DAYS
                 * 86400,  # 1 day in seconds
             )
-        return TokenPairResponse(access_token=access_token, refresh_token=refresh_token)
+        return TokenPairResponse(
+            data=TokenPairData(access_token=access_token, refresh_token=refresh_token)
+        )
 
     async def get_user_by_uuid(
         self, user_uuid: str, session: AsyncSession

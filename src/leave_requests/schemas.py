@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 from typing_extensions import Self
 
+from src.core.schemas import SuccessResponse
 from src.leave_requests.enums import LeaveStatus, MessageSource
 from src.leave_requests.models import LeaveRequest
 
@@ -54,3 +55,19 @@ class LeaveRequestResponse(BaseModel):
 
 class StatusUpdate(BaseModel):
     status: Literal["approved", "rejected"]
+
+
+class LeaveRequestCreatedResponse(SuccessResponse[LeaveRequestResponse]):
+    message: str = "Leave request created successfully"
+
+
+class LeaveRequestListResponse(SuccessResponse[list[LeaveRequestResponse]]):
+    message: str = "Leave requests retrieved successfully"
+
+
+class LeaveRequestDetailResponse(SuccessResponse[LeaveRequestResponse]):
+    message: str = "Leave request retrieved successfully"
+
+
+class LeaveRequestStatusUpdateResponse(SuccessResponse[LeaveRequestResponse]):
+    message: str = "Leave request status updated successfully"

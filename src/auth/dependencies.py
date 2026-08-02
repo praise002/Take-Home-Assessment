@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import Depends, Request
-from fastapi.security import HTTPBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.auth.bearer import AccessTokenBearer, get_redis
@@ -35,11 +35,12 @@ def get_auth_service(
     )
 
 
-_http_bearer = HTTPBearer(auto_error=False)
+_http_bearer = HTTPBearer(auto_error=False, scheme_name="RefreshTokenBearer")
 
 
 async def get_refresh_token_data(
     request: Request,
+    creds: Annotated[HTTPAuthorizationCredentials | None, Depends(_http_bearer)],
     session: Annotated[AsyncSession, Depends(get_session)],
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
 ) -> dict:

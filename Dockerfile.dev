@@ -1,21 +1,16 @@
 FROM python:3.12-slim-bullseye
 
-# Python env settings
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV ENVIRONMENT=local
 ENV PYTHONPATH=/code
 
-# Install OS dependencies
-# libpq-dev + gcc -> psycopg2 / asyncpg build deps
-# curl            -> healthcheck
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     gcc \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Create and activate virtualenv
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
@@ -23,14 +18,11 @@ RUN pip install --upgrade pip
 
 WORKDIR /code
 
-# Install dependencies first — this layer is cached and only re-runs
-# when requirements.txt changes, not on every source edit
 COPY requirements.txt /tmp/requirements.txt
 
 RUN pip install --no-cache-dir --retries 10 --timeout 120 \
     -r /tmp/requirements.txt
 
-# Copy source code
 COPY . .
 
 EXPOSE 8000

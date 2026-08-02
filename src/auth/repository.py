@@ -26,7 +26,7 @@ class UserRepository:
         return await self.get_by_email(email, session) is not None
 
     async def update(self, user: User, data: dict, session: AsyncSession) -> User:
-        IMMUTABLE_FIELDS = {"id", "uuid", "is_superuser"}
+        IMMUTABLE_FIELDS = {"id", "uuid", "is_superuser", "is_active"}
 
         for key, value in data.items():
             if key not in IMMUTABLE_FIELDS and hasattr(user, key):

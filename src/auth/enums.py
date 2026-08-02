@@ -1,6 +1,6 @@
 import enum
 
 
-class UserRole(str, enum.Enum):
+class UserRole(enum.StrEnum):
     employee = "employee"
     manager = "manager"

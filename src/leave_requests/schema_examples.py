@@ -1,6 +1,9 @@
 from typing import Any
 
 from src.auth.schema_examples import VALIDATION_ERROR
+from src.auth.schemas import SUCCESS_EXAMPLE
+
+STATUS_SUCCESS = SUCCESS_EXAMPLE
 
 NOT_AUTHENTICATED_401 = {
     "content": {
@@ -104,25 +107,65 @@ APPROVED_EXAMPLE = {
 }
 
 CREATE_RESPONSES: dict[int | str, dict[str, Any]] = {
-    201: {"content": {"application/json": {"example": PENDING_EXAMPLE}}},
+    201: {
+        "content": {
+            "application/json": {
+                "example": {
+                    "status": STATUS_SUCCESS,
+                    "message": "Leave request created successfully",
+                    "data": PENDING_EXAMPLE,
+                }
+            }
+        }
+    },
     401: NOT_AUTHENTICATED_401,
     403: FORBIDDEN_403,
     422: {"content": {"application/json": {"example": VALIDATION_ERROR}}},
 }
 
 LIST_RESPONSES: dict[int | str, dict[str, Any]] = {
-    200: {"content": {"application/json": {"example": [PENDING_EXAMPLE]}}},
+    200: {
+        "content": {
+            "application/json": {
+                "example": {
+                    "status": STATUS_SUCCESS,
+                    "message": "Leave requests retrieved successfully",
+                    "data": [PENDING_EXAMPLE],
+                }
+            }
+        }
+    },
     401: NOT_AUTHENTICATED_401,
 }
 
 GET_RESPONSES: dict[int | str, dict[str, Any]] = {
-    200: {"content": {"application/json": {"example": PENDING_EXAMPLE}}},
+    200: {
+        "content": {
+            "application/json": {
+                "example": {
+                    "status": STATUS_SUCCESS,
+                    "message": "Leave request retrieved successfully",
+                    "data": PENDING_EXAMPLE,
+                }
+            }
+        }
+    },
     401: NOT_AUTHENTICATED_401,
     404: NOT_FOUND_404,
 }
 
 UPDATE_STATUS_RESPONSES: dict[int | str, dict[str, Any]] = {
-    200: {"content": {"application/json": {"example": APPROVED_EXAMPLE}}},
+    200: {
+        "content": {
+            "application/json": {
+                "example": {
+                    "status": STATUS_SUCCESS,
+                    "message": "Leave request status updated successfully",
+                    "data": APPROVED_EXAMPLE,
+                }
+            }
+        }
+    },
     401: NOT_AUTHENTICATED_401,
     403: FORBIDDEN_403,
     404: NOT_FOUND_404,

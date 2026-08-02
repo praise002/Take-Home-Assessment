@@ -1,5 +1,7 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
+from src.core.schemas import SuccessResponse
+
 ACCESS_TOKEN_EXAMPLE = (
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIn0.example"
 )
@@ -28,12 +30,14 @@ class LoginRequest(EmailNormalizedModel):
     password: str = Field(min_length=8)
 
 
-class TokenPairResponse(BaseModel):
-    status: str = SUCCESS_EXAMPLE
-    message: str = "Login successful"
+class TokenPairData(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+
+
+class TokenPairResponse(SuccessResponse[TokenPairData]):
+    message: str = "Login successful"
 
 
 class MessageResponse(BaseModel):

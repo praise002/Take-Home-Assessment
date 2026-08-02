@@ -29,13 +29,6 @@ class RefreshTokenRequired(GlobError):
     error_code = "refresh_token_required"
 
 
-class UserAlreadyExists(GlobError):
-    """Email already registered (verified or pending) — duplicate on signup."""
-
-    message = "An account with this email already exists"
-    error_code = "user_exists"
-
-
 class InvalidCredentials(GlobError):
     """Wrong email or password at login. Deliberately the same error for
     both cases — never reveal which one was wrong."""

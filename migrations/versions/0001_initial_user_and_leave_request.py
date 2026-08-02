@@ -33,7 +33,7 @@ def upgrade() -> None:
         sa.Column("role", user_role, nullable=False),
         sa.Column("password_hash", sa.String(length=255), nullable=False),
         sa.Column(
-            "is_active", sa.Boolean(), server_default=sa.text("false"), nullable=False
+            "is_active", sa.Boolean(), server_default=sa.text("true"), nullable=False
         ),
         sa.Column("last_login_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column(

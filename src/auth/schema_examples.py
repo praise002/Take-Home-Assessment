@@ -23,9 +23,11 @@ LOGIN_RESPONSES: dict[int | str, dict[str, Any]] = {
                 "example": {
                     "status": SUCCESS_EXAMPLE,
                     "message": "Login successful",
-                    "access_token": ACCESS_TOKEN_EXAMPLE,
-                    "refresh_token": REFRESH_TOKEN_EXAMPLE,
-                    "token_type": "bearer",
+                    "data": {
+                        "access_token": ACCESS_TOKEN_EXAMPLE,
+                        "refresh_token": REFRESH_TOKEN_EXAMPLE,
+                        "token_type": "bearer",
+                    },
                 }
             }
         }
@@ -66,9 +68,11 @@ REFRESH_RESPONSES: dict[int | str, dict[str, Any]] = {
                 "example": {
                     "status": SUCCESS_EXAMPLE,
                     "message": "Login successful",
-                    "access_token": ACCESS_TOKEN_EXAMPLE,
-                    "refresh_token": REFRESH_TOKEN_EXAMPLE,
-                    "token_type": "bearer",
+                    "data": {
+                        "access_token": ACCESS_TOKEN_EXAMPLE,
+                        "refresh_token": REFRESH_TOKEN_EXAMPLE,
+                        "token_type": "bearer",
+                    },
                 }
             }
         }
@@ -102,7 +106,6 @@ REFRESH_RESPONSES: dict[int | str, dict[str, Any]] = {
             }
         }
     },
-    422: {"content": {"application/json": {"example": VALIDATION_ERROR}}},
 }
 
 LOGOUT_RESPONSES: dict[int | str, dict[str, Any]] = {
@@ -138,7 +141,6 @@ LOGOUT_RESPONSES: dict[int | str, dict[str, Any]] = {
             }
         }
     },
-    422: {"content": {"application/json": {"example": VALIDATION_ERROR}}},
 }
 
 LOGOUT_ALL_RESPONSES: dict[int | str, dict[str, Any]] = {
@@ -196,5 +198,4 @@ LOGOUT_ALL_RESPONSES: dict[int | str, dict[str, Any]] = {
             }
         }
     },
-    422: {"content": {"application/json": {"example": VALIDATION_ERROR}}},
 }
