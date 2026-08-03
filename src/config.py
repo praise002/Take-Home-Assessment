@@ -39,7 +39,7 @@ class Settings(BaseSettings):
 
     # Database & Redis
     DATABASE_URL: str
-    REDIS_URL: str = "redis://localhost:6379/0"
+    REDIS_URL: str = "redis://redis:6379/0"
 
     # AI provider
     AI_BASE_URL: str = "https://openrouter.ai/api/v1"

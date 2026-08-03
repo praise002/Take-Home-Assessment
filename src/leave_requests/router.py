@@ -32,8 +32,6 @@ router = APIRouter()
         "Employees submit a new leave request. `employee_id` is taken from the "
         "authenticated user's JWT — it is never read from the request body, so "
         "an employee cannot submit leave on someone else's behalf.\n\n"
-        "The request starts in `pending` status with no `approval_message`, "
-        "`message_source`, or `reviewed_by`.\n\n"
         "**Requires:** `employee` role."
     ),
 )

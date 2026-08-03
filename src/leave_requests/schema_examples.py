@@ -83,9 +83,9 @@ PENDING_EXAMPLE = {
     "end_date": "2026-08-12",
     "reason": "Family event",
     "status": "pending",
-    "approval_message": None,
-    "message_source": None,
-    "reviewed_by": None,
+    "approval_message": "null",
+    "message_source": "null",
+    "reviewed_by": "null",
     "created_at": "2026-08-01T09:15:00Z",
 }
 

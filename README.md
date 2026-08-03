@@ -1,9 +1,9 @@
 # Leave Request Tracker
 
 A small FastAPI + PostgreSQL service where employees submit leave requests and
-a manager approves or rejects them — with an AI-written approval message as a
+a manager approves or rejects them with an AI-written approval message as a
 bonus. This is a take-home assessment implementation (see
-`docs/DESIGN_NOTES.md`).
+`docs/DESIGN_NOTES.md`). The other tasks exercises can be found in `docs/ASSESSMENT_ANSWERS.md`
 
 ## Quick start
 
