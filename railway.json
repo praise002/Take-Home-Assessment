@@ -1,0 +1,19 @@
+{
+    "build": {
+        "builder": "DOCKERFILE",
+        "dockerfilePath": "./Dockerfile",
+        "watchPatterns": [
+            "requirements/prod.txt",
+            "requirements/base.txt",
+            "src/**",
+            "migrations/**",
+            "scripts/**",
+            "Dockerfile"
+        ]
+    },
+    "deploy": {
+        "startupTimeout": 300,
+        "restartPolicyType": "always",
+        "restartPolicyMaxRetries": 10
+    }
+}

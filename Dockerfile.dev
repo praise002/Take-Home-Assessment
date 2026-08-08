@@ -18,10 +18,10 @@ RUN pip install --upgrade pip
 
 WORKDIR /code
 
-COPY requirements.txt /tmp/requirements.txt
+COPY requirements/ /tmp/requirements/
 
 RUN pip install --no-cache-dir --retries 10 --timeout 120 \
-    -r /tmp/requirements.txt
+    -r /tmp/requirements/dev.txt
 
 COPY . .
 
